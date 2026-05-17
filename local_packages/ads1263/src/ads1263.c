@@ -140,9 +140,10 @@ ads1263_dev_t ads1263_create(const char *spi_dev_name,
     cfg.mode       = RT_SPI_MODE_1 | RT_SPI_MSB;
     cfg.max_hz     = 1 * 1000 * 1000;
 
-    if (rt_spi_configure(spi_dev, &cfg) != RT_EOK)
+    rt_err_t cfg_ret = rt_spi_configure(spi_dev, &cfg);
+    if (cfg_ret != RT_EOK && cfg_ret != -RT_EBUSY)
     {
-        LOG_E("SPI configure failed");
+        LOG_E("SPI configure failed (err=%d)", cfg_ret);
         return RT_NULL;
     }
 

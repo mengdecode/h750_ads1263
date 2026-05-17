@@ -26,4 +26,4 @@ static int rt_hw_spi_flash_init(void)
 
     return RT_EOK;
 }
-//INIT_APP_EXPORT(rt_hw_spi_flash_init);
+INIT_APP_EXPORT(rt_hw_spi_flash_init);
