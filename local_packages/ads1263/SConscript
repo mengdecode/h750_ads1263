@@ -1,0 +1,20 @@
+
+from building import *
+
+src   = []
+cwd   = GetCurrentDir()
+
+
+if GetDepend('PKG_USING_ADS1263'):
+    src = src + ['src/ads1263.c']
+if GetDepend('ADS1263_USING_SAMPLES'):
+ 	src = src + ['samples/ads1263_sample.c']
+ 	
+CPPPATH = [
+cwd + '/inc',
+
+]
+
+group = DefineGroup('ADS1263', src, depend = ['PKG_USING_ADS1263'], CPPPATH = CPPPATH)
+
+Return('group')

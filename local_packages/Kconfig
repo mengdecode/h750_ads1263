@@ -1,0 +1,11 @@
+menu "MY local packages"
+
+
+
+
+source "local_packages/ads1263/Kconfig"
+source "local_packages/ad56x7-v2.0.0/Kconfig"
+
+
+
+endmenu

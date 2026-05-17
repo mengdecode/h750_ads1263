@@ -1,0 +1,12 @@
+
+# Kconfig file for package ads1263
+menuconfig PKG_USING_ADS1263
+    bool "ads1263 enable"
+    default n   
+    if PKG_USING_ADS1263
+        config ADS1263_USING_SAMPLES
+            bool "using ads1263 EXAMPLE"
+            default y
+
+
+endif    

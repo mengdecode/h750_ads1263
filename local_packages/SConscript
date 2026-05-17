@@ -1,0 +1,29 @@
+import os
+import re
+from building import *
+
+def get_kconfig_symbol(kconfig_path):
+    try:
+        with open(kconfig_path, 'r') as f:
+            for line in f:
+                m = re.match(r'^\s*(?:menu)?config\s+(\w+)', line)
+                if m:
+                    return m.group(1)
+    except:
+        pass
+    return None
+
+objs = []
+cwd  = GetCurrentDir()
+list = os.listdir(cwd)
+
+for item in list:
+    if os.path.isfile(os.path.join(cwd, item, 'SConscript')):
+        symbol = get_kconfig_symbol(os.path.join(cwd, item, 'Kconfig'))
+        if symbol and not GetDepend(symbol):
+            continue
+        if not symbol and not GetDepend('PKG_USING_' + item.upper()):
+            continue
+        objs = objs + SConscript(os.path.join(item, 'SConscript'))
+
+Return('objs')
