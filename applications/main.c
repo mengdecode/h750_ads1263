@@ -9,6 +9,11 @@
  */
 
 
+#define DBG_TAG "main"
+#define DBG_LVL DBG_INFO
+#include <rtdbg.h>
+
+
 #include <rtthread.h>
 #include <rtdevice.h>
 #include <board.h>
@@ -63,3 +68,7 @@ int main(void)
 
     return RT_EOK;
 }
+
+
+
+

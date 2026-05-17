@@ -24,8 +24,7 @@ extern "C"
 #define CHIP_FAMILY_STM32
 #define CHIP_SERIES_STM32H7
 #define CHIP_NAME_STM32H750VBTX
-#define SOC_STM32H750XB
-#define SOC_SERIES_STM32H7
+
 /*-------------------------- CHIP CONFIG END --------------------------*/
 
 /*-------------------------- ROM/RAM CONFIG BEGIN --------------------------*/
@@ -268,6 +267,7 @@ extern "C"
  */
 
 /*#define BSP_USING_SDIO*/
+
 
 /*-------------------------- SDIO CONFIG END --------------------------*/
 

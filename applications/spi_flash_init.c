@@ -14,6 +14,10 @@
 #include "dev_spi_flash_sfud.h"
 #include "drv_spi.h"
 
+
+
+
+
 static int rt_hw_spi_flash_init(void)
 {
     __HAL_RCC_GPIOA_CLK_ENABLE();
@@ -24,6 +28,12 @@ static int rt_hw_spi_flash_init(void)
 
     fal_init();
 
+
+
+
     return RT_EOK;
 }
 INIT_APP_EXPORT(rt_hw_spi_flash_init);
+
+
+
